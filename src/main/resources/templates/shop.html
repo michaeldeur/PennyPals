@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Penny Pals - Shop</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -246,7 +247,17 @@
             }
         }
 
+        @media (max-width: 900px) {
+            .items-grid-7 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 768px) {
+            .page-title {
+                width: 100%;
+                text-align: center;
+            }
             .custom-header .container-fluid {
                 flex-direction: column;
                 gap: 0.75rem;
@@ -502,8 +513,6 @@
         waterGrad.addColorStop(1, '#0c4a6e');
         ctx.fillStyle = waterGrad;
         ctx.fillRect(0, 0, width, height);
-
-        // Gentle animated wave ripples near top
         ctx.save();
         ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
         ctx.lineWidth = 1.6;
@@ -514,16 +523,12 @@
             else ctx.lineTo(x, waveY);
         }
         ctx.stroke();
-
-        // Subtle shimmering light bands
         ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
         const shimmerShift = Math.sin(t * 0.002 + phase) * 12;
         ctx.beginPath();
         ctx.ellipse(width * 0.35 + shimmerShift, height * 0.28, 22, 5, -0.25, 0, Math.PI * 2);
         ctx.ellipse(width * 0.72 - shimmerShift, height * 0.42, 18, 4, 0.2, 0, Math.PI * 2);
         ctx.fill();
-
-        // Tiny rising bubbles
         bubbles.forEach(b => {
             b.y -= b.speed;
             b.x += Math.sin(t * 0.003 + b.y * 0.08) * 0.25;
