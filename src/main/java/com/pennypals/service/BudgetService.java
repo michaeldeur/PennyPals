@@ -59,7 +59,7 @@ public class BudgetService {
 
     /**
      * Scheduled month-end evaluation task (Runs at midnight on the last day of every month).
-     * Rewards users with 50 bonus pennies if they stayed under their monthly spending limits.
+     * Rewards users with 10 bonus pennies for each under-budget spending limit category on each run.
      */
     @Scheduled(cron = "0 0 0 L * ?")
     @Transactional
@@ -67,14 +67,16 @@ public class BudgetService {
         List<Budget> allBudgets = budgetRepository.findAll();
 
         for (Budget budget : allBudgets) {
-            if (budget.getUser() != null && "SPENDING_LIMIT".equals(budget.getType()) && !Boolean.TRUE.equals(budget.getIsCompleted())) {
-                if (budget.getCurrentProgress().compareTo(budget.getMonthlyLimit()) <= 0) {
-                    budget.setIsCompleted(true);
-                    budgetRepository.save(budget);
+            if (budget.getUser() != null && "SPENDING_LIMIT".equals(budget.getType())) {
+                BigDecimal progress = budget.getCurrentProgress() != null
+                        ? budget.getCurrentProgress()
+                        : BigDecimal.ZERO;
+                BigDecimal limit = budget.getMonthlyLimit();
 
+                if (limit != null && progress.compareTo(limit) <= 0) {
                     UserProfile profile = userProfileRepository.findByUserId(budget.getUser().getId()).orElse(null);
                     if (profile != null) {
-                        profile.setPennies(profile.getPennies() + 50);
+                        profile.setPennies(profile.getPennies() + 10);
                         userProfileRepository.save(profile);
                     }
                 }

@@ -1,6 +1,7 @@
 package com.pennypals.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "quests")
@@ -16,6 +17,7 @@ public class Quest {
     private int pennyReward;
     private boolean completed;
     private boolean claimed;
+    private LocalDate cycleDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
@@ -42,6 +44,9 @@ public class Quest {
 
     public boolean isClaimed() { return claimed; }
     public void setClaimed(boolean claimed) { this.claimed = claimed; }
+
+    public LocalDate getCycleDate() { return cycleDate; }
+    public void setCycleDate(LocalDate cycleDate) { this.cycleDate = cycleDate; }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }

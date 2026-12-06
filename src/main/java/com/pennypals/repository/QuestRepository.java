@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface QuestRepository extends JpaRepository<Quest, Long> {
     List<Quest> findByUser(User user);
+    void deleteByUserAndFrequencyIgnoreCase(User user, String frequency);
 }

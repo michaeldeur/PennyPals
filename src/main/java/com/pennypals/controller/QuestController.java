@@ -16,7 +16,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -50,19 +53,48 @@ public class QuestController {
         UserProfile profile = userProfileRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
 
-        List<Quest> quests = questRepository.findByUser(user);
-        if (quests.isEmpty()) {
-            seedQuestsForUser(user);
-            quests = questRepository.findByUser(user);
+        LocalDate today = LocalDate.now();
+        LocalDate currentWeekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+
+        List<Quest> existingQuests = questRepository.findByUser(user);
+
+        List<Quest> existingDaily = existingQuests.stream()
+                .filter(q -> "DAILY".equalsIgnoreCase(q.getFrequency()))
+                .toList();
+
+        List<Quest> existingWeekly = existingQuests.stream()
+                .filter(q -> "WEEKLY".equalsIgnoreCase(q.getFrequency()))
+                .toList();
+
+        boolean needsDailyRefresh = existingDaily.isEmpty() || existingDaily.stream()
+                .anyMatch(q -> q.getCycleDate() == null || !today.equals(q.getCycleDate()));
+
+        boolean needsWeeklyRefresh = existingWeekly.isEmpty() || existingWeekly.stream()
+                .anyMatch(q -> q.getCycleDate() == null || !currentWeekStart.equals(q.getCycleDate()));
+
+        if (needsDailyRefresh) {
+            questRepository.deleteByUserAndFrequencyIgnoreCase(user, "DAILY");
+            questRepository.flush();
+            seedDailyQuests(user, today);
         }
 
-        List<Quest> dailyQuests = quests.stream()
+        if (needsWeeklyRefresh) {
+            questRepository.deleteByUserAndFrequencyIgnoreCase(user, "WEEKLY");
+            questRepository.flush();
+            seedWeeklyQuests(user, today, currentWeekStart);
+        }
+
+        List<Quest> refreshedQuests = (needsDailyRefresh || needsWeeklyRefresh)
+                ? questRepository.findByUser(user)
+                : existingQuests;
+
+        List<Quest> dailyQuests = refreshedQuests.stream()
                 .filter(q -> "DAILY".equalsIgnoreCase(q.getFrequency()))
                 .sorted(BY_REWARD_ASC)
                 .limit(3)
                 .toList();
 
-        List<Quest> weeklyQuests = quests.stream()
+        List<Quest> weeklyQuests = refreshedQuests.stream()
                 .filter(q -> "WEEKLY".equalsIgnoreCase(q.getFrequency()))
                 .sorted(BY_REWARD_ASC)
                 .limit(2)
@@ -110,12 +142,11 @@ public class QuestController {
         return "redirect:/quests";
     }
 
-    private void seedQuestsForUser(User user) {
+    private void seedDailyQuests(User user, LocalDate today) {
         List<DailyQuestService.QuestTemplate> dailyTemplates =
-                dailyQuestService.getDailyQuestsForDate(LocalDate.now(), user.getUsername());
+                dailyQuestService.getDailyQuestsForDate(today, user.getUsername());
 
-        List<Quest> seeded = new java.util.ArrayList<>();
-
+        List<Quest> seeded = new ArrayList<>();
         dailyTemplates.stream()
                 .filter(tpl -> "DAILY".equalsIgnoreCase(tpl.frequency()))
                 .sorted(Comparator.comparingInt(DailyQuestService.QuestTemplate::pennyReward))
@@ -125,28 +156,35 @@ public class QuestController {
                         tpl.title(),
                         tpl.description(),
                         "DAILY",
-                        tpl.pennyReward()
+                        tpl.pennyReward(),
+                        today
                 )));
-
-        seeded.add(createQuest(
-                user,
-                "Weekly Savings Check-In",
-                "Review your weekly budget and keep spending on track.",
-                "WEEKLY",
-                50
-        ));
-        seeded.add(createQuest(
-                user,
-                "Under-Cap Weekly Goal",
-                "Stay within your weekly budget cap across categories.",
-                "WEEKLY",
-                75
-        ));
 
         questRepository.saveAll(seeded);
     }
 
-    private Quest createQuest(User user, String title, String desc, String freq, int reward) {
+    private void seedWeeklyQuests(User user, LocalDate today, LocalDate currentWeekStart) {
+        List<DailyQuestService.QuestTemplate> weeklyTemplates =
+                dailyQuestService.getWeeklyQuestsForWeek(today, user.getUsername());
+
+        List<Quest> seeded = new ArrayList<>();
+        weeklyTemplates.stream()
+                .filter(tpl -> "WEEKLY".equalsIgnoreCase(tpl.frequency()))
+                .sorted(Comparator.comparingInt(DailyQuestService.QuestTemplate::pennyReward))
+                .limit(2)
+                .forEach(tpl -> seeded.add(createQuest(
+                        user,
+                        tpl.title(),
+                        tpl.description(),
+                        "WEEKLY",
+                        tpl.pennyReward(),
+                        currentWeekStart
+                )));
+
+        questRepository.saveAll(seeded);
+    }
+
+    private Quest createQuest(User user, String title, String desc, String freq, int reward, LocalDate cycleDate) {
         Quest q = new Quest();
         q.setUser(user);
         q.setTitle(title);
@@ -155,6 +193,7 @@ public class QuestController {
         q.setPennyReward(reward);
         q.setCompleted(false);
         q.setClaimed(false);
+        q.setCycleDate(cycleDate);
         return q;
     }
 }
