@@ -71,8 +71,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("1. Test Transaction Update")
-    public void test1_TransactionUpdate() {
+    @DisplayName("31. Test Transaction Update")
+    public void test31_TransactionUpdate() {
         Transaction tx = new Transaction();
         tx.setCategory("Food");
         tx.setAmount(new BigDecimal("25.00"));
@@ -83,7 +83,7 @@ public class Checkpoint4Tests {
                 testUser.getId(), null, "ALL", "ALL", null, null, null, null
         );
         assertEquals(1, userTransactions.size());
-        Long txId = userTransactions.get(0).getId();
+        Long txId = userTransactions.getFirst().getId();
 
         transactionService.updateTransaction(
                 txId, testUser.getId(), "Lifestyle", new BigDecimal("45.00"), "EXPENSE", "Updated Note"
@@ -97,8 +97,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("2. Test Transaction Deletion and Balance Recalculation")
-    public void test2_TransactionDeletionAndBalanceRecalculation() {
+    @DisplayName("32. Test Transaction Deletion and Balance Recalculation")
+    public void test32_TransactionDeletionAndBalanceRecalculation() {
         Transaction tx = new Transaction();
         tx.setCategory("Transportation");
         tx.setAmount(new BigDecimal("15.00"));
@@ -121,8 +121,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("3. Test Dynamic Keyword Search")
-    public void test3_DynamicKeywordSearch() {
+    @DisplayName("33. Test Dynamic Keyword Search")
+    public void test33_DynamicKeywordSearch() {
         Transaction tx1 = new Transaction();
         tx1.setCategory("Food");
         tx1.setAmount(new BigDecimal("10.00"));
@@ -146,8 +146,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("4. Test Transaction Type Filtering")
-    public void test4_TransactionTypeFiltering() {
+    @DisplayName("34. Test Transaction Type Filtering")
+    public void test34_TransactionTypeFiltering() {
         Transaction tx1 = new Transaction();
         tx1.setType("EXPENSE");
         tx1.setCategory("Food");
@@ -169,8 +169,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("5. Test Category Filtering")
-    public void test5_CategoryFiltering() {
+    @DisplayName("35. Test Category Filtering")
+    public void test35_CategoryFiltering() {
         Transaction tx1 = new Transaction();
         tx1.setCategory("Food");
         tx1.setAmount(new BigDecimal("15.00"));
@@ -190,8 +190,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("6. Test Amount Range Threshold Filtering")
-    public void test6_AmountRangeThresholdFiltering() {
+    @DisplayName("36. Test Amount Range Threshold Filtering")
+    public void test36_AmountRangeThresholdFiltering() {
         Transaction tx1 = new Transaction();
         tx1.setCategory("Food");
         tx1.setAmount(new BigDecimal("10.00"));
@@ -211,8 +211,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("7. Test Date Range Filtering")
-    public void test7_DateRangeFiltering() {
+    @DisplayName("37. Test Date Range Filtering")
+    public void test37_DateRangeFiltering() {
         Transaction tx1 = new Transaction();
         tx1.setCategory("Food");
         tx1.setAmount(new BigDecimal("15.00"));
@@ -234,8 +234,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("8. Test Empty Search Results")
-    public void test8_EmptySearchResults() {
+    @DisplayName("38. Test Empty Search Results")
+    public void test38_EmptySearchResults() {
         List<Transaction> emptyResults = transactionService.searchTransactions(
                 testUser.getId(), "NonExistentKeywordXYZ", "ALL", "ALL", null, null, null, null
         );
@@ -246,8 +246,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("9. Test Category Spent Totals Map")
-    public void test9_CategorySpentTotalsMap() {
+    @DisplayName("39. Test Category Spent Totals Map")
+    public void test39_CategorySpentTotalsMap() {
         Transaction tx1 = new Transaction();
         tx1.setCategory("Food");
         tx1.setAmount(new BigDecimal("20.00"));
@@ -266,8 +266,8 @@ public class Checkpoint4Tests {
 
     @Test
     @WithMockUser(username = "checkpoint4user", roles = {"USER"})
-    @DisplayName("10. Test Income Category Handling")
-    public void test10_IncomeCategoryHandling() {
+    @DisplayName("40. Test Income Category Handling")
+    public void test40_IncomeCategoryHandling() {
         Transaction incomeTx = new Transaction();
         incomeTx.setCategory("Income");
         incomeTx.setAmount(new BigDecimal("1200.00"));

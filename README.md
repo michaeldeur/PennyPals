@@ -153,17 +153,97 @@ Oct 25 22:15:03 ip-172-31-15-42 java[569]: 2026-10-25T22:15:03.309Z  INFO 569 --
 Oct 25 22:15:03 ip-172-31-15-42 java[569]: 2026-10-25T22:15:03.372Z  INFO 569 --- [           main] com.pennypals.PennyPalsApplication       : Started PennyPalsApplication in 17.141 seconds (process running for 21.288)
 ```
 
+## Automated Test Report
+```
+=================================================================
+PENNY PALS TEST SUITE REPORT
+Generated: 2026-12-04 16:50:32
+Total: 70 | Passed: 70 | Failed: 0 | Skipped: 0
+-----------------------------------------------------------------
+  [PASSED]  01. Test Spring Boot Application Context Loads
+  [PASSED]  02. Test Landing Page Returns OK and Penny Pals Branding
+  [PASSED]  03. Test Unauthenticated Landing Page Does Not Expose Pennies Badge
+  [PASSED]  04. Test Authenticated User Requests Landing Page
+  [PASSED]  05. Test Shared Header and Footer Render on Protected View
+  [PASSED]  06. Test Create and Retrieve New User Entity
+  [PASSED]  07. Test User Unique Username Constraint Violation
+  [PASSED]  08. Test UserProfile Linked by Foreign Key UserId
+  [PASSED]  09. Test Deployment Scripts Exist in Repository
+  [PASSED]  10. Test Deploy Script Restarts Penny Pals Service and Checks Health
+  [PASSED]  11. Test Database Schema and Seed Data Loading
+  [PASSED]  12. Test Create and Retrieve New Transaction
+  [PASSED]  13. Test Update User Profile Pennies
+  [PASSED]  14. Test Create and Retrieve New Budget
+  [PASSED]  15. Test Unlock or Purchase New Shop Item
+  [PASSED]  16. Test Delete Transaction
+  [PASSED]  17. Test Equip Unlocked Item
+  [PASSED]  18. Test Update Budget Progress
+  [PASSED]  19. Test User Unique Email Constraint Violation
+  [PASSED]  20. Test Find User By Username Query
+  [PASSED]  21. Test User Registration and Password Hashing
+  [PASSED]  22. Test Duplicate Registration Rejection
+  [PASSED]  23. Test User Authentication Flow
+  [PASSED]  24. Test Unauthenticated Access Control
+  [PASSED]  25. Test Currency Reward Calculation on Transaction
+  [PASSED]  26. Test User Ownership Isolation on Transactions
+  [PASSED]  27. Test Security Permissions Access
+  [PASSED]  28. Test Form Validation Enforcement on Empty Amount
+  [PASSED]  29. Test Invalid Amount Formatting Rejection
+  [PASSED]  30. Test Password Reset Verification Flow
+  [PASSED]  31. Test Transaction Update
+  [PASSED]  32. Test Transaction Deletion and Balance Recalculation
+  [PASSED]  33. Test Dynamic Keyword Search
+  [PASSED]  34. Test Transaction Type Filtering
+  [PASSED]  35. Test Category Filtering
+  [PASSED]  36. Test Amount Range Threshold Filtering
+  [PASSED]  37. Test Date Range Filtering
+  [PASSED]  38. Test Empty Search Results
+  [PASSED]  39. Test Category Spent Totals Map
+  [PASSED]  40. Test Income Category Handling
+  [PASSED]  41. Test Budget Goals Dashboard Page Accessibility
+  [PASSED]  42. Test Interactive 2D Aquarium Dashboard Accessibility
+  [PASSED]  43. Test Spending Cap Validation (Reject Negative Caps)
+  [PASSED]  44. Test Budget Progress Update Interface Submission
+  [PASSED]  45. Test Create New Budget Category Form Submission
+  [PASSED]  46. Test Budget Reward Engine Trigger Endpoint Mapping
+  [PASSED]  47. Test End-of-Month Reward Logic: Under Budget Triggers Pennies Award
+  [PASSED]  48. Test End-of-Month Reward Logic: Over Budget Grants No Reward
+  [PASSED]  49. Test Aquarium Canvas Asset & Equipped Inventory State Endpoint
+  [PASSED]  50. Test Budget Category Deletion Interface Handling
+  [PASSED]  51. Test Shop Page (/shop) Loads With Fish and Decoration Catalog Model Attributes
+  [PASSED]  52. Test Quests Page (/quests) Seeds 3 Daily and 2 Weekly Quests Sorted by Penny Reward
+  [PASSED]  53. Test Store Penny Currency Check: Rejects Insufficient Balance and Negative Costs
+  [PASSED]  54. Test Store Penny Currency Check: Exact Balance Purchase Sets Pennies to Zero and Unlocks Item
+  [PASSED]  55. Test Item Ownership Constraint: Case-Insensitive Duplicate Purchase Blocked
+  [PASSED]  56. Test Item Ownership Constraint: Cross-User Toggle Rejected Without Mutating Foreign Item
+  [PASSED]  57. Test Canvas State Toggle: Equip and Unequip Fish Updates Aquarium Canvas State
+  [PASSED]  58. Test Canvas State Toggle: Enforces Max 3 Equipped Decorations and Normalizes Slots
+  [PASSED]  59. Test Quest Completion Reward: Claiming Daily and Weekly Quests Awards Exact Pennies
+  [PASSED]  60. Test Quest Reward Guard: Already Claimed Quest and Foreign User Quest Rejected
+  [PASSED]  61. Test All Seven Application Pages Respond
+  [PASSED]  62. Test User Data Ownership Isolation for Transactions
+  [PASSED]  63. Test User Data Ownership Isolation for Budgets
+  [PASSED]  64. Test Add Transaction Form Submission and Penny Reward
+  [PASSED]  65. Test Dynamic Transaction Search Specification Filtering
+  [PASSED]  66. Test Transaction Search Returns Empty List for Unmatched Filter
+  [PASSED]  67. Test Update Transaction Notes and Amount
+  [PASSED]  68. Test Budget Completion Flag and Spending Cap Tracking
+  [PASSED]  69. Test Shop Item Purchase Deducts Pennies and Tracks Ownership
+  [PASSED]  70. Test Equipped Inventory State for Aquarium Canvas
+=================================================================
+```
+
 ## Project Status & Checkpoints
 [x] Checkpoint 1: Repository setup, Java 21 / Spring Boot backend initialization, initial Thymeleaf layout structures, landing page implementation, automated start/deploy scripts,systemd auto-boot configuration, and local development setup documentation.
 
 [x] Checkpoint 2: Database schema configuration (Entities, foreign keys, repositories) and initial automated connectivity tests.
 
-[ ] Checkpoint 3: User authentication and transaction ownership isolation.
+[x] Checkpoint 3: User authentication and transaction ownership isolation.
 
-[ ] Checkpoint 4: Transaction search, pagination, and dynamic filtering.
+[x] Checkpoint 4: Transaction search, pagination, and dynamic filtering.
 
-[ ] Checkpoint 5: Budget goals engine and 2D Aquarium Canvas rendering.
+[x] Checkpoint 5: Budget goals engine and 2D Aquarium Canvas rendering.
 
-[ ] Checkpoint 6: Shop inventory toggles and daily quest rewards.
+[x] Checkpoint 6: Shop inventory toggles and daily quest rewards.
 
-[ ] Checkpoint 7: Final deployment verification, test suite execution, and comprehensive UI walkthrough.
+[x] Checkpoint 7: Final deployment verification, test suite execution, and comprehensive UI walkthrough.

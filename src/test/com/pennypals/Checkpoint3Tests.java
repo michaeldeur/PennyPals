@@ -71,8 +71,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("1. Test User Registration and Password Hashing")
-    public void test1_UserRegistrationAndHashing() {
+    @DisplayName("21. Test User Registration and Password Hashing")
+    public void test21_UserRegistrationAndHashing() {
         UserRegistrationDto dto = new UserRegistrationDto();
         dto.setUsername("secureuser");
         dto.setPassword("rawPassword123");
@@ -91,8 +91,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("2. Test Duplicate Registration Rejection")
-    public void test2_DuplicateRegistrationRejection() {
+    @DisplayName("22. Test Duplicate Registration Rejection")
+    public void test22_DuplicateRegistrationRejection() {
         registerHelper("existinguser", "unique@test.com");
 
         UserRegistrationDto duplicateDto = new UserRegistrationDto();
@@ -107,8 +107,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("3. Test User Authentication Flow")
-    public void test3_UserAuthenticationFlow() {
+    @DisplayName("23. Test User Authentication Flow")
+    public void test23_UserAuthenticationFlow() {
         registerHelper("authuser", "auth@test.com");
 
         Authentication auth = authenticationManager.authenticate(
@@ -120,8 +120,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("4. Test Unauthenticated Access Control")
-    public void test4_UnauthenticatedAccessControl() throws Exception {
+    @DisplayName("24. Test Unauthenticated Access Control")
+    public void test24_UnauthenticatedAccessControl() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk());
 
@@ -130,8 +130,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("5. Test Currency Reward Calculation on Transaction")
-    public void test5_CurrencyRewardCalculation() {
+    @DisplayName("25. Test Currency Reward Calculation on Transaction")
+    public void test25_CurrencyRewardCalculation() {
         User user = registerHelper("rewarduser", "reward@test.com");
         UserProfile profile = userProfileRepository.findByUserId(user.getId()).orElseThrow();
         int initialPennies = profile.getPennies();
@@ -149,8 +149,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("6. Test User Ownership Isolation on Transactions")
-    public void test6_UserOwnershipIsolation() {
+    @DisplayName("26. Test User Ownership Isolation on Transactions")
+    public void test26_UserOwnershipIsolation() {
         User user1 = registerHelper("user1", "user1@test.com");
         User user2 = registerHelper("user2", "user2@test.com");
 
@@ -168,8 +168,8 @@ public class Checkpoint3Tests {
 
     @Test
     @WithMockUser(username = "testuser", roles = {"USER"})
-    @DisplayName("7. Test Security Permissions Access")
-    public void test7_SecurityPermissionsAccess() throws Exception {
+    @DisplayName("27. Test Security Permissions Access")
+    public void test27_SecurityPermissionsAccess() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk());
 
@@ -179,8 +179,8 @@ public class Checkpoint3Tests {
 
     @Test
     @WithMockUser(username = "valuser", roles = {"USER"})
-    @DisplayName("8. Test Form Validation Enforcement on Empty Amount")
-    public void test8_FormValidationEnforcement() throws Exception {
+    @DisplayName("28. Test Form Validation Enforcement on Empty Amount")
+    public void test28_FormValidationEnforcement() throws Exception {
         registerHelper("valuser", "val@test.com");
 
         mockMvc.perform(post("/add-transaction")
@@ -195,8 +195,8 @@ public class Checkpoint3Tests {
 
     @Test
     @WithMockUser(username = "formatuser", roles = {"USER"})
-    @DisplayName("9. Test Invalid Amount Formatting Rejection")
-    public void test9_InvalidAmountFormattingRejection() throws Exception {
+    @DisplayName("29. Test Invalid Amount Formatting Rejection")
+    public void test29_InvalidAmountFormattingRejection() throws Exception {
         registerHelper("formatuser", "format@test.com");
 
         mockMvc.perform(post("/add-transaction")
@@ -210,8 +210,8 @@ public class Checkpoint3Tests {
     }
 
     @Test
-    @DisplayName("10. Test Password Reset Verification Flow")
-    public void test10_PasswordResetVerificationFlow() {
+    @DisplayName("30. Test Password Reset Verification Flow")
+    public void test30_PasswordResetVerificationFlow() {
         UserRegistrationDto dto = new UserRegistrationDto();
         dto.setUsername("resetuser");
         dto.setPassword("oldPassword123");

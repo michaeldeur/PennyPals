@@ -36,24 +36,24 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("1. Test Budget Goals Dashboard Page Accessibility")
-    public void test1_BudgetPageLoadsSuccessfully() throws Exception {
+    @DisplayName("41. Test Budget Goals Dashboard Page Accessibility")
+    public void test41_BudgetPageLoadsSuccessfully() throws Exception {
         mockMvc.perform(get("/budget"))
                 .andExpect(status().isOk());
     }
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("2. Test Interactive 2D Aquarium Dashboard Accessibility")
-    public void test2_AquariumDashboardLoadsSuccessfully() throws Exception {
+    @DisplayName("42. Test Interactive 2D Aquarium Dashboard Accessibility")
+    public void test42_AquariumDashboardLoadsSuccessfully() throws Exception {
         mockMvc.perform(get("/aquarium"))
                 .andExpect(status().isOk());
     }
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("3. Test Spending Cap Validation (Reject Negative Caps)")
-    public void test3_SpendingCapValidationFailure() throws Exception {
+    @DisplayName("43. Test Spending Cap Validation (Reject Negative Caps)")
+    public void test43_SpendingCapValidationFailure() throws Exception {
         mockMvc.perform(post("/budget/update")
                         .with(csrf())
                         .param("categoryId", "1")
@@ -63,8 +63,8 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("4. Test Budget Progress Update Interface Submission")
-    public void test4_BudgetProgressUpdateSubmission() throws Exception {
+    @DisplayName("44. Test Budget Progress Update Interface Submission")
+    public void test44_BudgetProgressUpdateSubmission() throws Exception {
         mockMvc.perform(post("/budget/update")
                         .with(csrf())
                         .param("categoryId", "1")
@@ -74,8 +74,8 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("5. Test Create New Budget Category Form Submission")
-    public void test5_CreateNewBudgetCategory() throws Exception {
+    @DisplayName("45. Test Create New Budget Category Form Submission")
+    public void test45_CreateNewBudgetCategory() throws Exception {
         mockMvc.perform(post("/budget/add")
                         .with(csrf())
                         .param("category", "Groceries")
@@ -86,8 +86,8 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("6. Test Budget Reward Engine Trigger Endpoint Mapping")
-    public void test6_BudgetRewardEngineTriggerEndpoint() throws Exception {
+    @DisplayName("46. Test Budget Reward Engine Trigger Endpoint Mapping")
+    public void test46_BudgetRewardEngineTriggerEndpoint() throws Exception {
         mockMvc.perform(post("/budget/evaluate-rewards")
                         .with(csrf()))
                 .andExpect(status().is3xxRedirection());
@@ -95,8 +95,8 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("7. Test End-of-Month Reward Logic: Under Budget Triggers Pennies Award")
-    public void test7_EndMonthRewardUnderBudget() throws Exception {
+    @DisplayName("47. Test End-of-Month Reward Logic: Under Budget Triggers Pennies Award")
+    public void test47_EndMonthRewardUnderBudget() throws Exception {
         mockMvc.perform(post("/budget/update")
                 .with(csrf())
                 .param("categoryId", "1")
@@ -109,8 +109,8 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("8. Test End-of-Month Reward Logic: Over Budget Grants No Reward")
-    public void test8_EndMonthRewardOverBudget() throws Exception {
+    @DisplayName("48. Test End-of-Month Reward Logic: Over Budget Grants No Reward")
+    public void test48_EndMonthRewardOverBudget() throws Exception {
         mockMvc.perform(post("/budget/update")
                 .with(csrf())
                 .param("categoryId", "1")
@@ -123,16 +123,16 @@ public class Checkpoint5Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("9. Test Aquarium Canvas Asset & Equipped Inventory State Endpoint")
-    public void test9_AquariumInventoryStateEndpoint() throws Exception {
+    @DisplayName("49. Test Aquarium Canvas Asset & Equipped Inventory State Endpoint")
+    public void test49_AquariumInventoryStateEndpoint() throws Exception {
         mockMvc.perform(get("/aquarium"))
                 .andExpect(status().isOk());
     }
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("10. Test Budget Category Deletion Interface Handling")
-    public void test10_BudgetCategoryDeletion() throws Exception {
+    @DisplayName("50. Test Budget Category Deletion Interface Handling")
+    public void test50_BudgetCategoryDeletion() throws Exception {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
         List<Budget> budgets = budgetRepository.findByUser(user);
 

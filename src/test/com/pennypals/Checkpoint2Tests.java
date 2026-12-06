@@ -49,8 +49,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("1. Test Database Schema and Seed Data Loading")
-    public void test1_DatabaseSchemaAndSeedDataLoading() {
+    @DisplayName("11. Test Database Schema and Seed Data Loading")
+    public void test11_DatabaseSchemaAndSeedDataLoading() {
         User user = userRepository.findByUsername("demo_user").orElse(null);
         assertThat(user).isNotNull();
         assertThat(user.getEmail()).isEqualTo("demo@pennypals.com");
@@ -66,8 +66,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("2. Test Create and Retrieve New Transaction")
-    public void test2_CreateAndRetrieveNewTransaction() {
+    @DisplayName("12. Test Create and Retrieve New Transaction")
+    public void test12_CreateAndRetrieveNewTransaction() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
         int initialCount = transactionRepository.findByUserId(user.getId()).size();
 
@@ -90,8 +90,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("3. Test Update User Profile Pennies")
-    public void test3_UpdateUserProfilePennies() {
+    @DisplayName("13. Test Update User Profile Pennies")
+    public void test13_UpdateUserProfilePennies() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
         UserProfile profile = userProfileRepository.findByUserId(user.getId()).orElseThrow();
 
@@ -105,8 +105,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("4. Test Create and Retrieve New Budget")
-    public void test4_CreateAndRetrieveNewBudget() {
+    @DisplayName("14. Test Create and Retrieve New Budget")
+    public void test14_CreateAndRetrieveNewBudget() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
         int initialCount = budgetRepository.findByUser(user).size();
 
@@ -127,8 +127,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("5. Test Unlock or Purchase New Shop Item")
-    public void test5_UnlockOrPurchaseNewShopItem() {
+    @DisplayName("15. Test Unlock or Purchase New Shop Item")
+    public void test15_UnlockOrPurchaseNewShopItem() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
         int initialCount = unlockedItemRepository.findByUserId(user.getId()).size();
 
@@ -151,8 +151,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("6. Test Delete Transaction")
-    public void test6_DeleteTransaction() {
+    @DisplayName("16. Test Delete Transaction")
+    public void test16_DeleteTransaction() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
 
         Transaction tx = new Transaction();
@@ -174,8 +174,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("7. Test Equip Unlocked Item")
-    public void test7_EquipUnlockedItem() {
+    @DisplayName("17. Test Equip Unlocked Item")
+    public void test17_EquipUnlockedItem() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
 
         UnlockedItem chest = new UnlockedItem(
@@ -194,8 +194,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("8. Test Update Budget Progress")
-    public void test8_UpdateBudgetProgress() {
+    @DisplayName("18. Test Update Budget Progress")
+    public void test18_UpdateBudgetProgress() {
         User user = userRepository.findByUsername("demo_user").orElseThrow();
 
         Budget budget = new Budget();
@@ -216,8 +216,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("9. Test User Unique Email Constraint Violation")
-    public void test9_UserUniqueEmailConstraintViolation() {
+    @DisplayName("19. Test User Unique Email Constraint Violation")
+    public void test19_UserUniqueEmailConstraintViolation() {
         User duplicateUser = new User();
         duplicateUser.setUsername("another_user");
         duplicateUser.setPassword("password123");
@@ -232,8 +232,8 @@ public class Checkpoint2Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("10. Test Find User By Username Query")
-    public void test10_FindUserByUsernameQuery() {
+    @DisplayName("20. Test Find User By Username Query")
+    public void test20_FindUserByUsernameQuery() {
         User user = userRepository.findByUsername("demo_user").orElse(null);
         assertThat(user).isNotNull();
         assertThat(user.getUsername()).isEqualTo("demo_user");

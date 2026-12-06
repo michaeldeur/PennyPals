@@ -57,9 +57,9 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("1. Test Shop Page (/shop) Loads With Fish and Decoration Catalog Model Attributes")
+    @DisplayName("51. Test Shop Page (/shop) Loads With Fish and Decoration Catalog Model Attributes")
     @SuppressWarnings("unchecked")
-    public void test1_ShopPageLoadsWithCatalogAndInventoryModel() throws Exception {
+    public void test51_ShopPageLoadsWithCatalogAndInventoryModel() throws Exception {
         var result = mockMvc.perform(get("/shop"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("shop"))
@@ -83,9 +83,9 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("2. Test Quests Page (/quests) Seeds 3 Daily and 2 Weekly Quests Sorted by Penny Reward")
+    @DisplayName("52. Test Quests Page (/quests) Seeds 3 Daily and 2 Weekly Quests Sorted by Penny Reward")
     @SuppressWarnings("unchecked")
-    public void test2_QuestsPageSeedsDailyAndWeeklyQuestsSortedByReward() throws Exception {
+    public void test52_QuestsPageSeedsDailyAndWeeklyQuestsSortedByReward() throws Exception {
         User user = getDemoUser();
         questRepository.deleteAll(questRepository.findByUser(user));
         questRepository.flush();
@@ -118,8 +118,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("3. Test Store Penny Currency Check: Rejects Insufficient Balance and Negative Costs")
-    public void test3_PurchaseRejectedWhenInsufficientPenniesOrNegativeCost() throws Exception {
+    @DisplayName("53. Test Store Penny Currency Check: Rejects Insufficient Balance and Negative Costs")
+    public void test53_PurchaseRejectedWhenInsufficientPenniesOrNegativeCost() throws Exception {
         User user = getDemoUser();
         UserProfile profile = getDemoProfile(user);
         profile.setPennies(39);
@@ -144,7 +144,6 @@ public class Checkpoint6Tests {
         assertFalse(unlockedItemRepository.findByUserId(user.getId()).stream()
                 .anyMatch(i -> "Goldfish".equals(i.getItemName())));
 
-        // Negative cost guard
         mockMvc.perform(post("/shop/purchase")
                         .with(csrf())
                         .param("itemName", "Blue Tang")
@@ -163,8 +162,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("4. Test Store Penny Currency Check: Exact Balance Purchase Sets Pennies to Zero and Unlocks Item")
-    public void test4_ExactBalancePurchaseSucceedsAndPersistsItemMetadata() throws Exception {
+    @DisplayName("54. Test Store Penny Currency Check: Exact Balance Purchase Sets Pennies to Zero and Unlocks Item")
+    public void test54_ExactBalancePurchaseSucceedsAndPersistsItemMetadata() throws Exception {
         User user = getDemoUser();
         UserProfile profile = getDemoProfile(user);
         profile.setPennies(50);
@@ -199,8 +198,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("5. Test Item Ownership Constraint: Case-Insensitive Duplicate Purchase Blocked")
-    public void test5_DuplicateItemPurchaseBlockedCaseInsensitive() throws Exception {
+    @DisplayName("55. Test Item Ownership Constraint: Case-Insensitive Duplicate Purchase Blocked")
+    public void test55_DuplicateItemPurchaseBlockedCaseInsensitive() throws Exception {
         User user = getDemoUser();
         UserProfile profile = getDemoProfile(user);
         profile.setPennies(300);
@@ -236,8 +235,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("6. Test Item Ownership Constraint: Cross-User Toggle Rejected Without Mutating Foreign Item")
-    public void test6_CannotToggleItemOwnedByAnotherUser() throws Exception {
+    @DisplayName("56. Test Item Ownership Constraint: Cross-User Toggle Rejected Without Mutating Foreign Item")
+    public void test56_CannotToggleItemOwnedByAnotherUser() throws Exception {
         User otherUser = new User();
         otherUser.setUsername("other_checkpoint6_user");
         otherUser.setPassword("encoded-password");
@@ -264,8 +263,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("7. Test Canvas State Toggle: Equip and Unequip Fish Updates Aquarium Canvas State")
-    public void test7_EquipAndUnequipFishUpdatesCanvasState() throws Exception {
+    @DisplayName("57. Test Canvas State Toggle: Equip and Unequip Fish Updates Aquarium Canvas State")
+    public void test57_EquipAndUnequipFishUpdatesCanvasState() throws Exception {
         User user = getDemoUser();
 
         UnlockedItem fish = new UnlockedItem(
@@ -299,9 +298,9 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("8. Test Canvas State Toggle: Enforces Max 3 Equipped Decorations and Normalizes Slots")
+    @DisplayName("58. Test Canvas State Toggle: Enforces Max 3 Equipped Decorations and Normalizes Slots")
     @SuppressWarnings("unchecked")
-    public void test8_DecorationCapThreeAndSlotNormalization() throws Exception {
+    public void test58_DecorationCapThreeAndSlotNormalization() throws Exception {
         User user = getDemoUser();
 
         // Clear existing decors (including any starter decor like "Sunken Treasure Chest")
@@ -367,8 +366,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("9. Test Quest Completion Reward: Claiming Daily and Weekly Quests Awards Exact Pennies")
-    public void test9_ClaimingDailyAndWeeklyQuestsAwardsPennies() throws Exception {
+    @DisplayName("59. Test Quest Completion Reward: Claiming Daily and Weekly Quests Awards Exact Pennies")
+    public void test59_ClaimingDailyAndWeeklyQuestsAwardsPennies() throws Exception {
         User user = getDemoUser();
         UserProfile profile = getDemoProfile(user);
         int startingPennies = profile.getPennies();
@@ -418,8 +417,8 @@ public class Checkpoint6Tests {
 
     @Test
     @WithMockUser(username = "demo_user", roles = {"USER"})
-    @DisplayName("10. Test Quest Reward Guard: Already Claimed Quest and Foreign User Quest Rejected")
-    public void test10_DoubleClaimAndForeignUserQuestBlocked() throws Exception {
+    @DisplayName("60. Test Quest Reward Guard: Already Claimed Quest and Foreign User Quest Rejected")
+    public void test60_DoubleClaimAndForeignUserQuestBlocked() throws Exception {
         User user = getDemoUser();
         int startingPennies = getDemoProfile(user).getPennies();
 
