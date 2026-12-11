@@ -12,24 +12,29 @@
         html, body {
             height: 100%;
             margin: 0;
+            overflow: hidden;
         }
         body {
             display: flex;
             flex-direction: column;
             background-color: #ffffff;
         }
-        .custom-header, .custom-footer {
+        .custom-header {
             background-color: #87CEEB;
             color: #000000;
             flex-shrink: 0;
         }
         .main-container {
-            flex: 1;
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             width: 100%;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            box-sizing: border-box;
         }
         .logo-img {
             height: 45px;

@@ -248,11 +248,11 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <label>
-                <input name="pennies amount" type="text" class="pennies-badge-input" readonly
-                       th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
-                       value="XXXX Pennies">
-            </label>
+            <label for="pennies" class="visually-hidden">Pennies Balance</label>
+            <input id="pennies" name="pennies" type="text" class="pennies-badge-input" readonly
+                   aria-label="Pennies Balance"
+                   th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
+                   value="XXXX Pennies">
             <form th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="logout-link">Logout</button>
             </form>

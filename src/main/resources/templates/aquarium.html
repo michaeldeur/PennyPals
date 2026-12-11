@@ -186,7 +186,9 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <input type="text" class="pennies-badge-input" readonly
+            <label for="pennies" class="visually-hidden">Pennies Balance</label>
+            <input id="pennies" name="pennies" type="text" class="pennies-badge-input" readonly
+                   aria-label="Pennies Balance"
                    th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
                    value="XXXX Pennies">
             <form th:action="@{/logout}" method="post" class="m-0">
@@ -214,7 +216,7 @@
 
         <!-- Floating Tutorial Button Overlay -->
         <div class="floating-guide-container">
-            <button class="btn btn-light btn-sm fw-bold shadow border text-primary py-1 px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#tutorialModal">
+            <button type="button" class="btn btn-light btn-sm fw-bold shadow border py-1 px-3 rounded-pill" style="color: #003366;">
                 <i class="bi bi-info-circle-fill"></i> Guide & Instructions
             </button>
         </div>
