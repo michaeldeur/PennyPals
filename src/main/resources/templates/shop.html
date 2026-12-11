@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Shop</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -18,7 +19,7 @@
             flex-direction: column;
             background-color: #ffffff;
         }
-        .custom-header, .custom-footer {
+        .custom-header {
             background-color: #87CEEB;
             color: #000000;
             flex-shrink: 0;
@@ -34,14 +35,66 @@
             padding: 0.4rem 0;
             flex-shrink: 0;
         }
+
         .nav-bar-strip a {
+            position: relative;
             color: #0d6efd;
-            text-decoration: underline;
+            text-decoration: none;
             font-size: 0.95rem;
             padding: 0 1rem;
+            transition: color 0.2s ease;
         }
-        .nav-bar-strip a:hover {
+
+        .nav-bar-strip a:hover,
+        .nav-bar-strip a:focus-visible {
             color: #0a58ca;
+        }
+
+        .nav-bar-strip a::after {
+            content: "";
+            position: absolute;
+            left: 1rem; /* Matches your horizontal padding so line fits text width */
+            right: 1rem;
+            bottom: -2px;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-bar-strip a:hover::after,
+        .nav-bar-strip a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .logout-link {
+            position: relative;
+            color: #000000;
+            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .logout-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .logout-link:hover::after,
+        .logout-link:focus-visible::after {
+            transform: scaleX(1);
         }
         .pennies-badge-input {
             width: 130px;
@@ -52,19 +105,6 @@
             padding: 0.25rem 0.5rem;
             font-size: 0.9rem;
         }
-        .logout-link {
-            color: #000000;
-            text-decoration: underline;
-            background: none;
-            border: none;
-            padding: 0;
-            font-size: 0.95rem;
-            cursor: pointer;
-        }
-        .logout-link:hover {
-            font-weight: bold;
-        }
-        /* Main container scrolls only when overall page content exceeds viewport */
         .main-container {
             flex: 1;
             display: flex;
@@ -322,9 +362,11 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <input type="text" class="pennies-badge-input" readonly
-                   th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
-                   value="XXXX Pennies">
+            <label>
+                <input  name="pennies amount" type="text" class="pennies-badge-input" readonly
+                       th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
+                       value="XXXX Pennies">
+            </label>
             <form th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="logout-link">Logout</button>
             </form>
@@ -367,10 +409,12 @@
                             <div class="equip-checkbox-wrap">
                                 <div class="equip-checkbox-left">
                                     <form th:if="${matchedItem != null}" th:action="@{/shop/toggle/{id}(id=${matchedItem.id})}" method="post" class="m-0">
-                                        <input type="checkbox" class="equip-checkbox"
-                                               th:checked="${isItemEquipped}"
-                                               onchange="this.form.submit()"
-                                               th:title="${isItemEquipped ? 'Unequip fish' : 'Equip fish'}">
+                                        <label>
+                                            <input type="checkbox" class="equip-checkbox"
+                                                   th:checked="${isItemEquipped}"
+                                                   onchange="this.form.submit()"
+                                                   th:title="${isItemEquipped ? 'Unequip fish' : 'Equip fish'}">
+                                        </label>
                                     </form>
                                     <input th:if="${matchedItem == null}" type="checkbox" class="equip-checkbox" disabled aria-label="Unowned fish">
                                 </div>
@@ -416,11 +460,13 @@
                             <div class="equip-checkbox-wrap">
                                 <div class="equip-checkbox-left">
                                     <form th:if="${matchedItem != null}" th:action="@{/shop/toggle/{id}(id=${matchedItem.id})}" method="post" class="m-0">
-                                        <input type="checkbox" class="equip-checkbox"
-                                               th:checked="${isItemEquipped}"
-                                               th:disabled="${decorCapReached}"
-                                               onchange="this.form.submit()"
-                                               th:title="${decorCapReached ? 'Max 3 decorations can be equipped at once' : (isItemEquipped ? 'Unequip decoration' : 'Equip decoration')}">
+                                        <label>
+                                            <input type="checkbox" class="equip-checkbox"
+                                                   th:checked="${isItemEquipped}"
+                                                   th:disabled="${decorCapReached}"
+                                                   onchange="this.form.submit()"
+                                                   th:title="${decorCapReached ? 'Max 3 decorations can be equipped at once' : (isItemEquipped ? 'Unequip decoration' : 'Equip decoration')}">
+                                        </label>
                                     </form>
                                     <input th:if="${matchedItem == null}" type="checkbox" class="equip-checkbox" disabled aria-label="Unowned decoration">
                                     <span th:if="${isItemEquipped and slotNum != null}" class="slot-badge" th:text="'Slot ' + ${slotNum}">Slot 1</span>
@@ -462,8 +508,8 @@
 
 <!-- Render Animated Water + Fish & Decor thumbnails using fishEntities.js and decorEntities.js -->
 <script type="module">
-    import { DetailedFish } from '/js/fishEntities.js';
-    import { renderDecorSlot } from '/js/decorEntities.js';
+    import { DetailedFish } from './js/fishEntities.js';
+    import { renderDecorSlot } from './js/decorEntities.js';
 
     function resolveFishType(rawNameOrType) {
         const val = (rawNameOrType || 'clownfish').toLowerCase();

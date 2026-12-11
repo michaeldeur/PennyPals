@@ -12,12 +12,12 @@
         html, body {
             height: 100%;
             margin: 0;
-            overflow: hidden; /* Locks the outer window from scrolling; inner container handles scroll */
+            overflow: hidden;
         }
         body {
             display: flex;
             flex-direction: column;
-            background-color: #ffffff; /* Soft background */
+            background-color: #ffffff;
         }
         .custom-header {
             background-color: #87CEEB;
@@ -36,13 +36,64 @@
             flex-shrink: 0;
         }
         .nav-bar-strip a {
+            position: relative;
             color: #0d6efd;
-            text-decoration: underline;
+            text-decoration: none;
             font-size: 0.95rem;
             padding: 0 1rem;
+            transition: color 0.2s ease;
         }
-        .nav-bar-strip a:hover {
+
+        .nav-bar-strip a:hover,
+        .nav-bar-strip a:focus-visible {
             color: #0a58ca;
+        }
+
+        .nav-bar-strip a::after {
+            content: "";
+            position: absolute;
+            left: 1rem; /* Matches your horizontal padding so line fits text width */
+            right: 1rem;
+            bottom: -2px;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-bar-strip a:hover::after,
+        .nav-bar-strip a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .logout-link {
+            position: relative;
+            color: #000000;
+            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .logout-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .logout-link:hover::after,
+        .logout-link:focus-visible::after {
+            transform: scaleX(1);
         }
         .pennies-badge-input {
             width: 130px;
@@ -53,32 +104,16 @@
             padding: 0.25rem 0.5rem;
             font-size: 0.9rem;
         }
-        .logout-link {
-            color: #000000;
-            text-decoration: underline;
-            background: none;
-            border: none;
-            padding: 0;
-            font-size: 0.95rem;
-            cursor: pointer;
-        }
-        .logout-link:hover {
-            font-weight: bold;
-        }
-
-        /* Main container is now the scrollable viewport sandwiched between locked header/nav and footer */
         .main-container {
             flex: 1;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
+            position: relative;
             width: 100%;
-            padding: 2rem;
-            overflow-y: auto; /* Allows only the main content to scroll */
+            overflow-y: auto;
             box-sizing: border-box;
         }
-
-        /* Single-column container layout */
         .content-wrapper {
             display: flex;
             flex-direction: column;
@@ -159,7 +194,7 @@
         </div>
         <div class="d-flex align-items-center gap-3">
             <label>
-                <input type="text" class="pennies-badge-input" readonly
+                <input name="pennies amount" type="text" class="pennies-badge-input" readonly
                        th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
                        value="XXXX Pennies">
             </label>

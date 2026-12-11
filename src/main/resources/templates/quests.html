@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Quests</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -34,14 +35,66 @@
             padding: 0.4rem 0;
             flex-shrink: 0;
         }
+
         .nav-bar-strip a {
+            position: relative;
             color: #0d6efd;
-            text-decoration: underline;
+            text-decoration: none;
             font-size: 0.95rem;
             padding: 0 1rem;
+            transition: color 0.2s ease;
         }
-        .nav-bar-strip a:hover {
+
+        .nav-bar-strip a:hover,
+        .nav-bar-strip a:focus-visible {
             color: #0a58ca;
+        }
+
+        .nav-bar-strip a::after {
+            content: "";
+            position: absolute;
+            left: 1rem; /* Matches your horizontal padding so line fits text width */
+            right: 1rem;
+            bottom: -2px;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-bar-strip a:hover::after,
+        .nav-bar-strip a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .logout-link {
+            position: relative;
+            color: #000000;
+            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .logout-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .logout-link:hover::after,
+        .logout-link:focus-visible::after {
+            transform: scaleX(1);
         }
         .pennies-badge-input {
             width: 130px;
@@ -51,18 +104,6 @@
             border-radius: 4px;
             padding: 0.25rem 0.5rem;
             font-size: 0.9rem;
-        }
-        .logout-link {
-            color: #000000;
-            text-decoration: underline;
-            background: none;
-            border: none;
-            padding: 0;
-            font-size: 0.95rem;
-            cursor: pointer;
-        }
-        .logout-link:hover {
-            font-weight: bold;
         }
         .main-container {
             flex: 1;
@@ -74,7 +115,6 @@
             overflow-y: auto; /* Allows only the main content to scroll */
             box-sizing: border-box;
         }
-
         .content-wrapper {
             display: flex;
             flex-direction: column;
@@ -83,13 +123,11 @@
             max-width: 1120px;
             position: relative;
         }
-
         .page-title-section {
             width: 100%;
             text-align: left;
             margin-bottom: 1rem;
         }
-
         .page-title {
             font-weight: 600;
             font-size: 1.75rem;
@@ -235,7 +273,7 @@
         </div>
         <div class="d-flex align-items-center gap-3">
             <label>
-                <input type="text" class="pennies-badge-input" readonly
+                <input name="pennies amount" type="text" class="pennies-badge-input" readonly
                        th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
                        value="XXXX Pennies">
             </label>
@@ -360,7 +398,6 @@
             }
 
             if (weeklyTimerEl) {
-                // Next Monday 00:00:00 (Sunday getDay() === 0 -> 1 day until Monday)
                 const daysUntilMonday = (8 - now.getDay()) % 7 || 7;
                 const nextWeekReset = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilMonday, 0, 0, 0);
                 const totalWeeklySeconds = Math.max(0, Math.floor((nextWeekReset - now) / 1000));
