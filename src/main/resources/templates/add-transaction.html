@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Add Transaction</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -18,7 +19,7 @@
             flex-direction: column;
             background-color: #ffffff; /* Soft background */
         }
-        .custom-header, .custom-footer {
+        .custom-header {
             background-color: #87CEEB;
             color: #000000;
             flex-shrink: 0;
@@ -53,13 +54,16 @@
             font-size: 0.9rem;
         }
         .logout-link {
-            color: #0d6efd;
+            color: #000000;
             text-decoration: underline;
             background: none;
             border: none;
             padding: 0;
             font-size: 0.95rem;
             cursor: pointer;
+        }
+        .logout-link:hover {
+            font-weight: bold;
         }
 
         /* Main container is now the scrollable viewport sandwiched between locked header/nav and footer */
@@ -154,9 +158,11 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <input type="text" class="pennies-badge-input" readonly
-                   th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
-                   value="XXXX Pennies">
+            <label>
+                <input type="text" class="pennies-badge-input" readonly
+                       th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
+                       value="XXXX Pennies">
+            </label>
             <form th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="logout-link">Logout</button>
             </form>
@@ -185,7 +191,7 @@
 
         <!-- Centered Transaction Card -->
         <div class="transaction-card">
-            <h4 class="mb-4 fw-normal text-dark">Transaction</h4>
+            <h3 class="mb-4 fw-normal text-dark">Transaction</h3>
 
             <form th:action="@{/add-transaction}" th:object="${transaction}" method="post">
 

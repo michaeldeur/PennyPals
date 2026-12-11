@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Aquarium</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -19,7 +20,7 @@
             flex-direction: column;
             background-color: #ffffff;
         }
-        .custom-header, .custom-footer {
+        .custom-header {
             background-color: #87CEEB;
             color: #000000;
             flex-shrink: 0;
@@ -54,13 +55,16 @@
             font-size: 0.9rem;
         }
         .logout-link {
-            color: #0d6efd;
+            color: #000000;
             text-decoration: underline;
             background: none;
             border: none;
             padding: 0;
             font-size: 0.95rem;
             cursor: pointer;
+        }
+        .logout-link:hover {
+            font-weight: bold;
         }
         .main-container {
             flex: 1;
@@ -78,7 +82,7 @@
             width: 100%;
             height: 100%;
             min-height: 0;
-            position: relative; /* Context for absolute floating overlay */
+            position: relative;
         }
         /* Floating Tutorial Guide Overlay on top of Canvas */
         .floating-guide-container {
@@ -143,9 +147,11 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <input type="text" class="pennies-badge-input" readonly
-                   th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
-                   value="XXXX Pennies">
+            <label>
+                <input type="text" class="pennies-badge-input" readonly
+                       th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
+                       value="XXXX Pennies">
+            </label>
             <form th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="logout-link">Logout</button>
             </form>
@@ -217,11 +223,11 @@
 
 <!-- HTML5 Canvas Responsive Aquarium Animation Engine Script -->
 <script type="module">
-    import { DetailedFish } from './js/fishEntities.js';
-    import { Bubble } from './js/bubbleEntities.js';
-    import { FoodPellet } from './js/foodPelletEntities.js';
-    import { userOrderedSlots, renderDecorSlot } from './js/decorEntities.js';
-    import { equippedFlora, rollLoginFlora, clearSessionFlora, renderFloraEntity } from './js/floraEntities.js';
+    import { DetailedFish } from '../static/js/fishEntities';
+    import { Bubble } from '../static/js/bubbleEntities';
+    import { FoodPellet } from '../static/js/foodPelletEntities';
+    import { userOrderedSlots, renderDecorSlot } from '../static/js/decorEntities';
+    import { equippedFlora, rollLoginFlora, clearSessionFlora, renderFloraEntity } from '../static/js/floraEntities';
 
     document.querySelectorAll('form[action*="/logout"]').forEach(form => {
         form.addEventListener('submit', () => {

@@ -62,6 +62,14 @@ This script handles dependency checks, packages the application via Maven, and s
 
 Press Ctrl+C in your terminal to cleanly stop the application.
 
+## Running Automated Tests
+
+Run all automated tests with a single command from the project root:
+
+```bash
+mvn test
+```
+
 ## Results
 ### Running Locally Documentation
 ```

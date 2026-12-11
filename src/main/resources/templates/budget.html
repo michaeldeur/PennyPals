@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Budget Goals</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -19,7 +20,7 @@
             flex-direction: column;
             background-color: #ffffff;
         }
-        .custom-header, .custom-footer {
+        .custom-header {
             background-color: #87CEEB;
             color: #000000;
             flex-shrink: 0;
@@ -54,13 +55,16 @@
             font-size: 0.9rem;
         }
         .logout-link {
-            color: #0d6efd;
+            color: #000000;
             text-decoration: underline;
             background: none;
             border: none;
             padding: 0;
             font-size: 0.95rem;
             cursor: pointer;
+        }
+        .logout-link:hover {
+            font-weight: bold;
         }
         .main-container {
             flex: 1;
@@ -69,7 +73,7 @@
             justify-content: center;
             width: 100%;
             padding: 2rem;
-            overflow-y: auto; /* Allows only the main content to scroll */
+            overflow-y: auto;
             box-sizing: border-box;
         }
 
@@ -201,9 +205,11 @@
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <input type="text" class="pennies-badge-input" readonly
-                   th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
-                   value="XXXX Pennies">
+            <label>
+                <input type="text" class="pennies-badge-input" readonly
+                       th:value="${profile != null ? profile.pennies + ' Pennies' : 'XXXX Pennies'}"
+                       value="XXXX Pennies">
+            </label>
             <form th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="logout-link">Logout</button>
             </form>
@@ -289,18 +295,24 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Budget Type</label>
-                        <select name="type" class="form-select" required>
-                            <option value="SPENDING_LIMIT">Spending Limit</option>
-                            <option value="SAVINGS_GOAL">Savings Goal</option>
-                        </select>
+                        <label>
+                            <select name="type" class="form-select" required>
+                                <option value="SPENDING_LIMIT">Spending Limit</option>
+                                <option value="SAVINGS_GOAL">Savings Goal</option>
+                            </select>
+                        </label>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Category Name</label>
-                        <input type="text" name="category" class="form-control" placeholder="e.g., Entertainment, Utilities" required>
+                        <label>
+                            <input type="text" name="category" class="form-control" placeholder="e.g., Entertainment, Utilities" required>
+                        </label>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Monthly Limit / Target ($)</label>
-                        <input type="number" step="0.01" name="monthlyLimit" class="form-control" placeholder="0.00" required>
+                        <label>
+                            <input type="number" step="0.01" name="monthlyLimit" class="form-control" placeholder="0.00" required>
+                        </label>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -325,14 +337,18 @@
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Budget Type</label>
-                            <select name="type" class="form-select" required>
-                                <option value="SPENDING_LIMIT" th:selected="${b.type == 'SPENDING_LIMIT'}">Spending Limit</option>
-                                <option value="SAVINGS_GOAL" th:selected="${b.type == 'SAVINGS_GOAL'}">Savings Goal</option>
-                            </select>
+                            <label>
+                                <select name="type" class="form-select" required>
+                                    <option value="SPENDING_LIMIT" th:selected="${b.type == 'SPENDING_LIMIT'}">Spending Limit</option>
+                                    <option value="SAVINGS_GOAL" th:selected="${b.type == 'SAVINGS_GOAL'}">Savings Goal</option>
+                                </select>
+                            </label>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Monthly Limit / Target ($)</label>
-                            <input type="number" step="0.01" name="monthlyLimit" th:value="${b.monthlyLimit}" class="form-control" required>
+                            <label>
+                                <input type="number" step="0.01" name="monthlyLimit" th:value="${b.monthlyLimit}" class="form-control" required>
+                            </label>
                         </div>
                     </div>
                     <div class="modal-footer">
