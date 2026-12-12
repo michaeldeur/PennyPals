@@ -147,6 +147,14 @@
             width: 100%;
         }
 
+        .resetButton {
+            border: 1px solid #000000;
+        }
+        .resetButton:hover {
+            border: 1px solid #000000;
+            background-color: lightgray;
+        }
+
         /* Mobile Responsiveness for Header, Nav & Transaction Rows */
         @media (max-width: 768px) {
             .page-title {
@@ -336,7 +344,7 @@
                 </div>
                 <div class="col-md-3 d-flex gap-2">
                     <button type="submit" class="btn btn-dark btn-sm flex-fill"><i class="bi bi-funnel"></i> Filter</button>
-                    <a th:href="@{/transactions}" class="btn btn-outline-dark text-dark btn-sm">Reset</a>
+                    <a th:href="@{/transactions}" class="btn text-dark btn-sm resetButton">Reset</a>
                 </div>
             </form>
         </div>
