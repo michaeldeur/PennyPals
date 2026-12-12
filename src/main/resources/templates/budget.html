@@ -322,29 +322,29 @@
 </main>
 
 <!-- Add Budget Category Modal -->
-<div class="modal fade" id="addBudgetModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="addBudgetModal" tabindex="-1" aria-labelledby="addBudgetModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-light">
-                <h5 class="modal-title fw-bold text-primary"><i class="bi bi-wallet2"></i> Add Budget Category</h5>
+                <p class="modal-title h5 fw-bold text-primary mb-0" id="addBudgetModalLabel"><i class="bi bi-wallet2" aria-hidden="true"></i> Add Budget Category</p>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form th:action="@{/budget/add}" method="post">
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="optionType" class="form-label">Budget Type</label>
-                            <select id="optionType" name="type" class="form-select" required>
-                                <option value="SPENDING_LIMIT">Spending Limit</option>
-                                <option value="SAVINGS_GOAL">Savings Goal</option>
-                            </select>
+                        <select id="optionType" name="type" class="form-select" required>
+                            <option value="SPENDING_LIMIT">Spending Limit</option>
+                            <option value="SAVINGS_GOAL">Savings Goal</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label for="category" class="form-label">Category Name</label>
-                            <input id="category" type="text" name="category" class="form-control" placeholder="e.g., Entertainment, Utilities" required>
+                        <input id="category" type="text" name="category" class="form-control" placeholder="e.g., Entertainment, Utilities" required>
                     </div>
                     <div class="mb-3">
                         <label for="monthlyLimit2" class="form-label">Monthly Limit / Target ($)</label>
-                            <input id="monthlyLimit2" type="number" step="0.01" name="monthlyLimit" class="form-control" placeholder="0.00" required>
+                        <input id="monthlyLimit2" type="number" step="0.01" name="monthlyLimit" class="form-control" placeholder="0.00" required>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -375,15 +375,15 @@
                 <form th:action="@{/budget/update/{id}(id=${b.id})}" method="post">
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label th:for="${'budgetType-' + b.id}" class="form-label">Budget Type</label>
-                            <select th:id="${'budgetType-' + b.id}" name="type" class="form-select" required>
+                            <label for="type3" th:for="${'budgetType-' + b.id}" class="form-label">Budget Type</label>
+                            <select id="type3" th:id="${'budgetType-' + b.id}" name="type" class="form-select" required>
                                 <option value="SPENDING_LIMIT" th:selected="${b.type == 'SPENDING_LIMIT'}">Spending Limit</option>
                                 <option value="SAVINGS_GOAL" th:selected="${b.type == 'SAVINGS_GOAL'}">Savings Goal</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label th:for="${'monthlyLimit-' + b.id}" class="form-label">Monthly Limit / Target ($)</label>
-                            <input th:id="${'monthlyLimit-' + b.id}" type="number" step="0.01" name="monthlyLimit" th:value="${b.monthlyLimit}" class="form-control" required>
+                            <label for="monthlyLimit3" th:for="${'monthlyLimit-' + b.id}" class="form-label">Monthly Limit / Target ($)</label>
+                            <input id="monthlyLimit3" th:id="${'monthlyLimit-' + b.id}" type="number" step="0.01" name="monthlyLimit" th:value="${b.monthlyLimit}" class="form-control" required>
                         </div>
                     </div>
                     <div class="modal-footer">
