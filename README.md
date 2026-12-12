@@ -51,7 +51,7 @@ To run Penny Pals locally on your machine for development and testing, use the a
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/michaeldeur/PennyPals.git
-   cd pennypals
+   cd PennyPals
    ```
 Run the startup script:
 
@@ -59,6 +59,10 @@ Run the startup script:
 ./start.sh
 ```
 This script handles dependency checks, packages the application via Maven, and starts the server.
+
+### Using the Application
+Open live web application on port 8080 and enjoy! See the Features & 7-Page Architecture for details 
+about each page.
 
 Press Ctrl+C in your terminal to cleanly stop the application.
 
