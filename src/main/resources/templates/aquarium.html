@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Penny Pals is a gamified personal finance and budgeting app with a virtual aquarium, quests, and transaction tracking.">
     <title>Penny Pals - Aquarium</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}" href="../static/images/logo.svg">
     <!-- Bootstrap 5 CSS CDN -->
@@ -182,7 +183,7 @@
 <header class="custom-header py-3 px-4 shadow-sm">
     <div class="container-fluid d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center">
-            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" class="logo-img me-3">
+            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" width="45" height="45" class="logo-img me-3">
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
@@ -215,8 +216,13 @@
     <div class="content-wrapper">
 
         <!-- Floating Tutorial Button Overlay -->
+        <!-- Floating Tutorial Button Overlay -->
         <div class="floating-guide-container">
-            <button type="button" class="btn btn-light btn-sm fw-bold shadow border py-1 px-3 rounded-pill" style="color: #003366;">
+            <button type="button"
+                    class="btn btn-light btn-sm fw-bold shadow border py-1 px-3 rounded-pill"
+                    style="color: #003366;"
+                    data-bs-toggle="modal"
+                    data-bs-target="#tutorialModal">
                 <i class="bi bi-info-circle-fill"></i> Guide & Instructions
             </button>
         </div>
@@ -230,16 +236,16 @@
 </main>
 
 <!-- Quick-Start Tutorial Instruction Modal -->
-<div class="modal fade" id="tutorialModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="tutorialModal" tabindex="-1" aria-labelledby="tutorialModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-light">
-                <h5 class="modal-title fw-bold text-primary"><i class="bi bi-water"></i> Aquarium Quick-Start Guide</h5>
+                <p class="modal-title h5 fw-bold mb-0" id="tutorialModalTitle" style="color: #003366;"><i class="bi bi-water"></i> Aquarium Quick-Start Guide</p>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p class="text-secondary small mb-3">Welcome to your interactive virtual aquarium! Here is how you can customize and manage your tank:</p>
-                <ul class="small text-muted ps-3 mb-0">
+                <p class="text-dark small mb-3">Welcome to your interactive virtual aquarium! Here is how you can customize and manage your tank:</p>
+                <ul class="small text-dark ps-3 mb-0">
                     <li class="mb-2"><strong>Earn Reward Pennies:</strong> Log transactions, maintain your budget, and complete daily quests to earn pennies.</li>
                     <li class="mb-2"><strong>Shop for Items:</strong> Visit the <strong>Shop</strong> page to purchase unique fish species, flora, and intricate decor items.</li>
                     <li class="mb-2"><strong>Live Swimming Engine:</strong> Click anywhere on the water to feed pellets. Equipped items populate your canvas tank in real-time.</li>

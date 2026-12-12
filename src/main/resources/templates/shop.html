@@ -358,7 +358,7 @@
 <header class="custom-header py-3 px-4 shadow-sm">
     <div class="container-fluid d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center">
-            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" class="logo-img me-3">
+            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" width="45" height="45" class="logo-img me-3">
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
@@ -409,12 +409,11 @@
                             <div class="equip-checkbox-wrap">
                                 <div class="equip-checkbox-left">
                                     <form th:if="${matchedItem != null}" th:action="@{/shop/toggle/{id}(id=${matchedItem.id})}" method="post" class="m-0">
-                                        <label>
-                                            <input type="checkbox" class="equip-checkbox"
+                                        <label for="equip" class="visually-hidden">Checkbox</label>
+                                            <input id="equip" type="checkbox" class="equip-checkbox"
                                                    th:checked="${isItemEquipped}"
                                                    onchange="this.form.submit()"
                                                    th:title="${isItemEquipped ? 'Unequip fish' : 'Equip fish'}">
-                                        </label>
                                     </form>
                                     <input th:if="${matchedItem == null}" type="checkbox" class="equip-checkbox" disabled aria-label="Unowned fish">
                                 </div>
@@ -460,13 +459,12 @@
                             <div class="equip-checkbox-wrap">
                                 <div class="equip-checkbox-left">
                                     <form th:if="${matchedItem != null}" th:action="@{/shop/toggle/{id}(id=${matchedItem.id})}" method="post" class="m-0">
-                                        <label>
-                                            <input type="checkbox" class="equip-checkbox"
+                                        <label for="decorCheck" class="visually-hidden">Decor Check</label>
+                                            <input id="decorCheck" type="checkbox" class="equip-checkbox"
                                                    th:checked="${isItemEquipped}"
                                                    th:disabled="${decorCapReached}"
                                                    onchange="this.form.submit()"
                                                    th:title="${decorCapReached ? 'Max 3 decorations can be equipped at once' : (isItemEquipped ? 'Unequip decoration' : 'Equip decoration')}">
-                                        </label>
                                     </form>
                                     <input th:if="${matchedItem == null}" type="checkbox" class="equip-checkbox" disabled aria-label="Unowned decoration">
                                     <span th:if="${isItemEquipped and slotNum != null}" class="slot-badge" th:text="'Slot ' + ${slotNum}">Slot 1</span>

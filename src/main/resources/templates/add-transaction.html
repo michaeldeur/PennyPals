@@ -52,7 +52,7 @@
         .nav-bar-strip a::after {
             content: "";
             position: absolute;
-            left: 1rem; /* Matches your horizontal padding so line fits text width */
+            left: 1rem;
             right: 1rem;
             bottom: -2px;
             height: 2px;
@@ -189,7 +189,7 @@
 <header class="custom-header py-3 px-4 shadow-sm">
     <div class="container-fluid d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center">
-            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" class="logo-img me-3">
+            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" width="45" height="45" class="logo-img me-3">
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">

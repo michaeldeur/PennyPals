@@ -244,7 +244,7 @@
 <header class="custom-header py-3 px-4 shadow-sm">
     <div class="container-fluid d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center">
-            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" class="logo-img me-3">
+            <img th:src="@{/images/logo.svg}" src="../static/images/logo.svg" alt="Penny Pals Logo" width="45" height="45" class="logo-img me-3">
             <h1 class="h3 mb-0 fw-bold">Penny Pals</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
@@ -298,59 +298,45 @@
         <div class="card bg-light border-secondary mb-4 w-100 p-3">
             <form method="get" th:action="@{/transactions}" class="row g-2 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small fw-bold mb-1">Keyword</label>
-                    <label>
-                        <input type="text" class="form-control form-control-sm" name="keyword" th:value="${keyword}" placeholder="Search notes/category...">
-                    </label>
+                    <label for="keyword" class="form-label small fw-bold mb-1">Keyword</label>
+                        <input id="keyword" type="text" class="form-control form-control-sm" name="keyword" th:value="${keyword}" placeholder="Search notes/category...">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">Type</label>
-                    <label>
-                        <select class="form-select form-select-sm" name="type">
+                    <label for="transactionType" class="form-label small fw-bold mb-1">Type</label>
+                        <select id="transactionType" class="form-select form-select-sm" name="type">
                             <option value="ALL" th:selected="${selectedType == 'ALL'}">All Types</option>
                             <option value="INCOME" th:selected="${selectedType == 'INCOME'}">Income</option>
                             <option value="EXPENSE" th:selected="${selectedType == 'EXPENSE'}">Expense</option>
                         </select>
-                    </label>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">Category</label>
-                    <label>
-                        <select class="form-select form-select-sm" name="category">
+                    <label for="category" class="form-label small fw-bold mb-1">Category</label>
+                        <select id="category" class="form-select form-select-sm" name="category">
                             <option value="ALL" th:selected="${selectedCategory == 'ALL'}">All Categories</option>
                             <th:block th:if="${budgets != null}">
                                 <option th:each="b : ${budgets}" th:value="${b.category}" th:text="${b.category}" th:selected="${selectedCategory == b.category}">Food</option>
                             </th:block>
                         </select>
-                    </label>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">Start Date</label>
-                    <label>
-                        <input type="date" class="form-control form-control-sm" name="startDate" th:value="${startDate}">
-                    </label>
+                    <label for="startDate" class="form-label small fw-bold mb-1">Start Date</label>
+                        <input id="startDate" type="date" class="form-control form-control-sm" name="startDate" th:value="${startDate}">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">End Date</label>
-                    <label>
-                        <input type="date" class="form-control form-control-sm" name="endDate" th:value="${endDate}">
-                    </label>
+                    <label for="endDate" class="form-label small fw-bold mb-1">End Date</label>
+                        <input id="endDate" type="date" class="form-control form-control-sm" name="endDate" th:value="${endDate}">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">Min Amount ($)</label>
-                    <label>
-                        <input type="number" step="0.01" class="form-control form-control-sm" name="minAmount" th:value="${minAmount}" placeholder="0.00">
-                    </label>
+                    <label for="minAmount" class="form-label small fw-bold mb-1">Min Amount ($)</label>
+                        <input id="minAmount" type="number" step="0.01" class="form-control form-control-sm" name="minAmount" th:value="${minAmount}" placeholder="0.00">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small fw-bold mb-1">Max Amount ($)</label>
-                    <label>
-                        <input type="number" step="0.01" class="form-control form-control-sm" name="maxAmount" th:value="${maxAmount}" placeholder="1000.00">
-                    </label>
+                    <label for="maxAmount" class="form-label small fw-bold mb-1">Max Amount ($)</label>
+                        <input id="maxAmount" type="number" step="0.01" class="form-control form-control-sm" name="maxAmount" th:value="${maxAmount}" placeholder="1000.00">
                 </div>
                 <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary btn-sm flex-fill"><i class="bi bi-funnel"></i> Filter</button>
-                    <a th:href="@{/transactions}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    <button type="submit" class="btn btn-dark btn-sm flex-fill"><i class="bi bi-funnel"></i> Filter</button>
+                    <a th:href="@{/transactions}" class="btn btn-outline-dark text-dark btn-sm">Reset</a>
                 </div>
             </form>
         </div>
@@ -377,12 +363,11 @@
                         <td class="fw-medium" data-label="Category" th:text="${tx.category}">Food</td>
                         <td data-label="Type">
                            <span class="badge"
-                                 th:classappend="${tx.type == 'INCOME' ? 'bg-success-subtle text-success border border-success' : 'bg-danger-subtle text-danger border border-danger'}"
+                                 th:classappend="${tx.type == 'INCOME' ? 'bg-success-subtle text-dark border border-success' : 'bg-danger-subtle text-dark border border-danger'}"
                                  th:text="${tx.type}">EXPENSE</span>
                         </td>
                         <td class="text-muted small" data-label="Notes" th:text="${tx.notes != null && !tx.notes.isBlank() ? tx.notes : '-'}">Grocery run</td>
 
-                        <!-- Safe O(1) Map Lookups for Spent / Budgeted Limit -->
                         <td class="text-end text-muted small fw-medium" data-label="Spent / Budgeted">
                             <span th:if="${tx.category == 'Income'}">N/A</span>
                             <span th:unless="${tx.category == 'Income'}"
@@ -420,50 +405,46 @@
     </div>
 </main>
 
-<!-- Inline Row Update Modals with Defensive Category Handling -->
+<!-- Edit Modal with unique IDs per transaction and accessible title -->
 <div th:each="tx : ${transactions}">
-    <div class="modal fade" th:id="${'editModal' + tx.id}" tabindex="-1" aria-hidden="true">
+    <div class="modal fade"
+         th:id="${'editModal' + tx.id}"
+         tabindex="-1"
+         aria-hidden="true"
+         th:attr="aria-labelledby=${'editModalTitle' + tx.id}">
         <div class="modal-dialog">
             <div class="modal-content">
                 <form th:action="@{/transactions/update/{id}(id=${tx.id})}" method="post">
                     <div class="modal-header">
-                        <h5 class="modal-title">Edit Transaction</h5>
+                        <p class="modal-title h5 fw-semibold mb-0" th:id="${'editModalTitle' + tx.id}">Edit Transaction</p>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Type</label>
-                            <label>
-                                <select class="form-select" name="type" required>
-                                    <option value="INCOME" th:selected="${tx.type == 'INCOME'}">Income</option>
-                                    <option value="EXPENSE" th:selected="${tx.type == 'EXPENSE'}">Expense</option>
-                                </select>
-                            </label>
+                            <label for="type2" th:for="${'transactionType-' + tx.id}" class="form-label small fw-bold">Type</label>
+                            <select id="type2" th:id="${'transactionType-' + tx.id}" class="form-select" name="type" required>
+                                <option value="INCOME" th:selected="${tx.type == 'INCOME'}">Income</option>
+                                <option value="EXPENSE" th:selected="${tx.type == 'EXPENSE'}">Expense</option>
+                            </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Category</label>
-                            <label>
-                                <select class="form-select" name="category" required>
-                                    <option th:value="${tx.category}" th:text="${tx.category}" selected>Current Category</option>
-                                    <th:block th:if="${budgets != null}">
-                                        <th:block th:each="b : ${budgets}">
-                                            <option th:unless="${b.category == tx.category}" th:value="${b.category}" th:text="${b.category}">Food</option>
-                                        </th:block>
+                            <label for="category2" th:for="${'budgetCategory-' + tx.id}" class="form-label small fw-bold">Category</label>
+                            <select id="category2" th:id="${'budgetCategory-' + tx.id}" class="form-select" name="category" required>
+                                <option th:value="${tx.category}" th:text="${tx.category}" selected>Current Category</option>
+                                <th:block th:if="${budgets != null}">
+                                    <th:block th:each="b : ${budgets}">
+                                        <option th:unless="${b.category == tx.category}" th:value="${b.category}" th:text="${b.category}">Food</option>
                                     </th:block>
-                                </select>
-                            </label>
+                                </th:block>
+                            </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Amount ($)</label>
-                            <label>
-                                <input type="number" step="0.01" class="form-control" name="amount" th:value="${tx.amount}" required>
-                            </label>
+                            <label for="amount" th:for="${'amount-' + tx.id}" class="form-label small fw-bold">Amount ($)</label>
+                            <input id="amount" th:id="${'amount-' + tx.id}" type="number" step="0.01" class="form-control" name="amount" th:value="${tx.amount}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold">Notes</label>
-                            <label>
-                                <textarea class="form-control" name="notes" rows="2" th:text="${tx.notes}"></textarea>
-                            </label>
+                            <label for="notes" th:for="${'notes-' + tx.id}" class="form-label small fw-bold">Notes</label>
+                            <textarea id="notes" th:id="${'notes-' + tx.id}" class="form-control" name="notes" rows="2" th:text="${tx.notes}"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -478,17 +459,21 @@
 
 <!-- Delete Confirmation Modals -->
 <div th:each="tx : ${transactions}">
-    <div class="modal fade" th:id="${'deleteModal' + tx.id}" tabindex="-1" aria-hidden="true">
+    <div class="modal fade"
+         th:id="${'deleteModal' + tx.id}"
+         tabindex="-1"
+         aria-hidden="true"
+         th:attr="aria-labelledby=${'deleteModalTitle' + tx.id}">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title">Confirm Deletion</h5>
+                    <p class="modal-title h5 fw-semibold mb-0" th:id="${'deleteModalTitle' + tx.id}">Confirm Deletion</p>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <p class="mb-1">Are you sure you want to permanently delete this transaction?</p>
-                    <p class="text-muted small mb-0">Category: <strong th:text="${tx.category}">Food</strong> | Amount: <strong th:text="${'$' + #numbers.formatDecimal(tx.amount, 1, 2)}">$0.00</strong></p>
-                    <p class="text-danger small mt-2 mb-0"><i class="bi bi-exclamation-triangle"></i> This will also recalculate and adjust your reward pennies balance.</p>
+                    <p class="text-dark small mb-0">Category: <strong th:text="${tx.category}">Food</strong> | Amount: <strong th:text="${'$' + #numbers.formatDecimal(tx.amount, 1, 2)}">$0.00</strong></p>
+                    <p class="small mt-2 mb-0" style="color: #842029;"><i class="bi bi-exclamation-triangle"></i> This will also recalculate and adjust your reward pennies balance.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
